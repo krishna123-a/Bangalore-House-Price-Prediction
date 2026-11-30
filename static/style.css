@@ -1,0 +1,299 @@
+/* =================================
+   1. GLOBAL RESET
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #30383e;
+    min-height: 100vh;
+    color: #222;
+}
+
+/* =================================
+   2. MAIN CONTAINER
+================================= */
+
+.main-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 75px 20px;
+}
+
+/* =================================
+   3. MAIN WHITE CARD
+================================= */
+
+.predictor-card {
+    width: 90%;
+    max-width: 1070px;
+    margin: 0 auto;
+    background: #ffffff;
+
+    /* Visible card boundary */
+    border: 2px solid #aebdb3;
+    border-radius: 5px;
+
+    overflow: hidden;
+    min-height: 410px;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* =================================
+   4. CARD HEADING
+================================= */
+
+.card-heading {
+    background: #f7f7f7;
+    border-bottom: 1px solid #cccccc;
+    padding: 14px 20px;
+    text-align: center;
+}
+
+.card-heading h1 {
+    font-size: 34px;
+    font-weight: 500;
+    color: #222222;
+}
+
+/* =================================
+   5. CARD CONTENT
+================================= */
+
+.card-content {
+    padding: 20px;
+}
+
+.description {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 32px;
+    color: #333333;
+}
+
+/* =================================
+   6. FORM GRID
+================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 28px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+    color: #222222;
+}
+
+/* =================================
+   7. INPUT AND SELECT FIELDS
+================================= */
+
+.form-group input,
+.form-group select {
+    height: 40px;
+    width: 100%;
+    padding: 8px 12px;
+
+    font-size: 14px;
+    color: #444444;
+    background: #ffffff;
+
+    /* Input boundary */
+    border: 1px solid #b8c7bd;
+    border-radius: 4px;
+
+    outline: none;
+    transition: 0.2s;
+}
+
+/* Input focus effect */
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #198754;
+    box-shadow: 0 0 6px rgba(25, 135, 84, 0.30);
+}
+
+/* =================================
+   8. GREEN PREDICT BUTTON
+================================= */
+
+#predict-button {
+    width: 100%;
+    height: 42px;
+    margin-top: 16px;
+
+    background: #198754;
+    color: #ffffff;
+
+    border: 1px solid #198754;
+    border-radius: 4px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Green hover effect */
+
+#predict-button:hover {
+    background: #146c43;
+    border-color: #146c43;
+}
+
+/* Disabled button */
+
+#predict-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =================================
+   9. LOADING MESSAGE
+================================= */
+
+.loading {
+    text-align: center;
+    color: #198754;
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+/* =================================
+   10. PREDICTION RESULT
+================================= */
+
+.result {
+    margin-top: 22px;
+    padding: 20px;
+
+    background: #eaf6ee;
+    border: 1px solid #b8dfc3;
+    border-radius: 5px;
+
+    text-align: center;
+}
+
+.result h2 {
+    color: #176b38;
+    font-size: 20px;
+}
+
+#predicted-price {
+    font-size: 28px;
+    font-weight: bold;
+    color: #176b38;
+    margin: 10px 0;
+}
+
+#result-details {
+    font-size: 13px;
+    color: #4b6252;
+}
+
+/* =================================
+   11. ERROR MESSAGE
+================================= */
+
+.error {
+    background: #fff0f0;
+    color: #b42318;
+
+    border: 1px solid #f3c3c3;
+    padding: 12px;
+    margin-top: 20px;
+
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* Hide elements */
+
+.hidden {
+    display: none;
+}
+
+/* =================================
+   12. MOBILE RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 650px) {
+
+    .main-container {
+        padding: 35px 12px;
+    }
+
+    .predictor-card {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .card-heading {
+        padding: 16px 12px;
+    }
+
+    .card-heading h1 {
+        font-size: 23px;
+    }
+
+    .card-content {
+        padding: 18px;
+    }
+
+    .description {
+        font-size: 15px;
+        line-height: 1.5;
+        margin-bottom: 25px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-group label {
+        text-align: left;
+    }
+
+    #predict-button {
+        height: 44px;
+    }
+}
+
+/* =================================
+   13. SMALL MOBILE SCREEN
+================================= */
+
+@media (max-width: 380px) {
+
+    .card-heading h1 {
+        font-size: 20px;
+    }
+
+    .card-content {
+        padding: 14px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+}

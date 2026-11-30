@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bangalore House Price Predictor</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <main class="main-container">
+
+        <section class="predictor-card">
+
+            <div class="card-heading">
+                <h1>Welcome to Bangalore House Price Predictor</h1>
+            </div>
+
+            <div class="card-content">
+
+                <p class="description">
+                    Want to predict the price of a new House in Bangalore?
+                    Try filling the details below:
+                </p>
+
+                <form id="prediction-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="location">
+                                Select the Location:
+                            </label>
+
+                            <select id="location" required>
+                                <option value="">Loading locations...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bhk">Enter BHK:</label>
+
+                            <input
+                                type="number"
+                                id="bhk"
+                                placeholder="Enter BHK"
+                                min="1"
+                                max="20"
+                                step="1"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bath">
+                                Enter Number of Bathrooms:
+                            </label>
+
+                            <input
+                                type="number"
+                                id="bath"
+                                placeholder="Enter Number of bathrooms"
+                                min="1"
+                                max="20"
+                                step="1"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="total_sqft_num">
+                                Enter Total Square Feet:
+                            </label>
+
+                            <input
+                                type="number"
+                                id="total_sqft_num"
+                                placeholder="Enter Total Square Feet"
+                                min="100"
+                                step="any"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <button type="submit" id="predict-button">
+                        Predict Price
+                    </button>
+
+                </form>
+
+                <div id="loading" class="loading hidden">
+                    Predicting house price...
+                </div>
+
+                <div id="result" class="result hidden">
+                    <h2>Estimated House Price (INR)</h2>
+                    <p id="predicted-price"></p>
+                    <p id="result-details"></p>
+                </div>
+
+                <div id="error-message" class="error hidden"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
