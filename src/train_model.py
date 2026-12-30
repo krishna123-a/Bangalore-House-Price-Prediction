@@ -84,7 +84,7 @@ def train_and_save_model():
     # Evaluate on the held-out split first, then use all cleaned data for serving.
     evaluated_model.fit(features, target)
     MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
-    joblib.dump(evaluated_model, MODEL_PATH)
+    joblib.dump(evaluated_model, MODEL_PATH, compress=3)
 
     print("Model: Random Forest Regressor")
     print(f"Training rows: {len(features)}")
