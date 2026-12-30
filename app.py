@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 from pathlib import Path
 import pandas as pd
 import joblib
+from sklearn.ensemble import RandomForestRegressor
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -27,6 +28,8 @@ if not MODEL_PATH.exists():
     raise FileNotFoundError(f"Model not found: {MODEL_PATH}")
 
 model = joblib.load(MODEL_PATH)
+if not isinstance(model.named_steps.get("regressor"), RandomForestRegressor):
+    raise TypeError("The saved prediction model must use RandomForestRegressor.")
 
 
 # Validate user input
@@ -40,12 +43,11 @@ class HouseInput(BaseModel):
 # Extract locations from trained OneHotEncoder
 def get_trained_locations():
     preprocessor = model.named_steps["preprocessor"]
+    transformers = preprocessor.named_transformers_
+    encoder = transformers.get("location")
 
-    encoder = (
-        preprocessor
-        .named_transformers_["cat"]
-        .named_steps["encoder"]
-    )
+    if encoder is None:
+        encoder = transformers["cat"].named_steps["encoder"]
 
     return sorted(encoder.categories_[0].tolist())
 
@@ -92,6 +94,7 @@ def predict_price(house: HouseInput):
 
         return {
             "predicted_price": round(prediction, 2),
+            "model": "Random Forest Regressor",
             "location": location,
             "bhk": house.bhk,
             "bathrooms": house.bath,

@@ -117,7 +117,7 @@ form.addEventListener("submit", async function(event) {
         predictedPrice.textContent = formattedPrice;
 
         resultDetails.textContent =
-            `${data.location} | ${data.bhk} BHK | ` +
+            `${data.model} | ${data.location} | ${data.bhk} BHK | ` +
             `${data.bathrooms} Bathrooms | ${data.total_sqft} sqft`;
 
         result.classList.remove("hidden");
